@@ -183,18 +183,11 @@ const AdvancedParticles = () => {
             count={connections.positions.length / 3}
             itemSize={3}
           />
-          <bufferAttribute
-            attach="attributes-color"
-            array={connections.colors}
-            count={connections.colors.length / 3}
-            itemSize={3}
-          />
         </bufferGeometry>
         <lineBasicMaterial
-          vertexColors
+          color="#3b82f6"
           transparent
           opacity={0.15}
-          blending={THREE.AdditiveBlending}
         />
       </lineSegments>
 
