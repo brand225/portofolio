@@ -12,10 +12,9 @@ const AdvancedParticles = () => {
   const maxDistance = 3;
   
   // Generate particle positions and velocities
-  const { positions, velocities, colors } = useMemo(() => {
+  const { positions, velocities } = useMemo(() => {
     const positions = new Float32Array(particleCount * 3);
     const velocities = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
     
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
@@ -34,15 +33,9 @@ const AdvancedParticles = () => {
       velocities[i3] = (Math.random() - 0.5) * 0.01;
       velocities[i3 + 1] = (Math.random() - 0.5) * 0.01;
       velocities[i3 + 2] = (Math.random() - 0.5) * 0.01;
-      
-      // Colors - blue gradient
-      const intensity = 0.4 + Math.random() * 0.6;
-      colors[i3] = intensity * 0.2; // Red
-      colors[i3 + 1] = intensity * 0.6; // Green  
-      colors[i3 + 2] = intensity; // Blue
     }
     
-    return { positions, velocities, colors };
+    return { positions, velocities };
   }, []);
 
   // Generate connections between nearby particles
