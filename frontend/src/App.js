@@ -1,9 +1,13 @@
-import React, { Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { Suspense, useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Canvas } from '@react-three/fiber';
-import Navigation from './components/Navigation/Navigation';
-import ParticleBackground from './components/3D/ParticleBackground';
-import LoadingScreen from './components/UI/LoadingScreen';
+import { gsap } from 'gsap';
+
+// Components
+import ModernSidebar from './components/Navigation/ModernSidebar';
+import AdvancedParticles from './components/3D/AdvancedParticles';
+import Loader3D from './components/UI/Loader3D';
+import PageTransition from './components/UI/PageTransition';
 
 // Pages
 import Home from './pages/Home';
@@ -15,54 +19,100 @@ import Contact from './pages/Contact';
 
 import './styles/App.css';
 
+// Route wrapper component for transitions
+const RouteWrapper = ({ children }) => {
+  const location = useLocation();
+  
+  return (
+    <PageTransition pathname={location.pathname}>
+      {children}
+    </PageTransition>
+  );
+};
+
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    // Simulate loading time
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+  };
+
+  if (isLoading && isLoaded) {
+    return <Loader3D onComplete={handleLoadingComplete} />;
+  }
+
   return (
     <div className="App">
       <Router>
-        {/* 3D Background Canvas - Fixed position */}
+        {/* Advanced 3D Background Canvas - Fixed position */}
         <div className="fixed inset-0 -z-10">
-          <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+          <Canvas 
+            camera={{ position: [0, 0, 10], fov: 75 }}
+            style={{ background: 'transparent' }}
+          >
             <Suspense fallback={null}>
-              <ParticleBackground />
+              <AdvancedParticles />
             </Suspense>
           </Canvas>
         </div>
 
-        {/* Navigation */}
-        <Navigation />
+        {/* Modern Sidebar Navigation */}
+        <ModernSidebar />
 
-        {/* Main Content */}
-        <main className="relative z-10">
+        {/* Main Content with Transitions */}
+        <main className="relative z-10 min-h-screen">
           <Routes>
             <Route path="/" element={
-              <Suspense fallback={<LoadingScreen />}>
-                <Home />
-              </Suspense>
+              <RouteWrapper>
+                <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="loading-spinner"></div></div>}>
+                  <Home />
+                </Suspense>
+              </RouteWrapper>
             } />
             <Route path="/about" element={
-              <Suspense fallback={<LoadingScreen />}>
-                <About />
-              </Suspense>
+              <RouteWrapper>
+                <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="loading-spinner"></div></div>}>
+                  <About />
+                </Suspense>
+              </RouteWrapper>
             } />
             <Route path="/skills" element={
-              <Suspense fallback={<LoadingScreen />}>
-                <Skills />
-              </Suspense>
+              <RouteWrapper>
+                <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="loading-spinner"></div></div>}>
+                  <Skills />
+                </Suspense>
+              </RouteWrapper>
             } />
             <Route path="/projects" element={
-              <Suspense fallback={<LoadingScreen />}>
-                <Projects />
-              </Suspense>
+              <RouteWrapper>
+                <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="loading-spinner"></div></div>}>
+                  <Projects />
+                </Suspense>
+              </RouteWrapper>
             } />
             <Route path="/blog" element={
-              <Suspense fallback={<LoadingScreen />}>
-                <Blog />
-              </Suspense>
+              <RouteWrapper>
+                <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="loading-spinner"></div></div>}>
+                  <Blog />
+                </Suspense>
+              </RouteWrapper>
             } />
             <Route path="/contact" element={
-              <Suspense fallback={<LoadingScreen />}>
-                <Contact />
-              </Suspense>
+              <RouteWrapper>
+                <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="loading-spinner"></div></div>}>
+                  <Contact />
+                </Suspense>
+              </RouteWrapper>
             } />
           </Routes>
         </main>
