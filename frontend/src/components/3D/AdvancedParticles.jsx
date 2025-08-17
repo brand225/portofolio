@@ -71,8 +71,9 @@ const AdvancedParticles = () => {
     };
   }, [positions]);
 
-  // Mouse interaction effect
   const mouseEffect = useCallback((particlePositions) => {
+    if (!mouse || !viewport) return;
+    
     const mouseX = (mouse.x * viewport.width) / 2;
     const mouseY = (mouse.y * viewport.height) / 2;
     
