@@ -166,18 +166,11 @@ const AdvancedParticles = () => {
       <Points ref={particlesRef} positions={positions} stride={3} frustumCulled={false}>
         <PointMaterial
           transparent
-          vertexColors
+          color="#60a5fa"
           size={0.03}
           sizeAttenuation={true}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
           opacity={0.8}
-        />
-        <bufferAttribute
-          attach="attributes-color"
-          array={colors}
-          count={colors.length / 3}
-          itemSize={3}
         />
       </Points>
 
