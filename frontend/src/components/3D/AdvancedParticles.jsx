@@ -41,7 +41,6 @@ const AdvancedParticles = () => {
   // Generate connections between nearby particles
   const connections = useMemo(() => {
     const connectionPositions = [];
-    const connectionColors = [];
     
     for (let i = 0; i < particleCount; i += 5) { // Sample every 5th particle for performance
       const i3 = i * 3;
@@ -63,20 +62,12 @@ const AdvancedParticles = () => {
         
         if (distance < maxDistance) {
           connectionPositions.push(x1, y1, z1, x2, y2, z2);
-          
-          // Connection color based on distance
-          const intensity = 1 - (distance / maxDistance);
-          connectionColors.push(
-            intensity * 0.3, intensity * 0.7, intensity,
-            intensity * 0.3, intensity * 0.7, intensity
-          );
         }
       }
     }
     
     return {
-      positions: new Float32Array(connectionPositions),
-      colors: new Float32Array(connectionColors)
+      positions: new Float32Array(connectionPositions)
     };
   }, [positions]);
 
