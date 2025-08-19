@@ -108,6 +108,18 @@ const ParticleBackground = () => {
       <ambientLight intensity={0.2} />
       <pointLight position={[10, 10, 10]} intensity={0.5} color="#00d4ff" />
     </group>
+        camera={{ position: [0, 0, 20], fov: 75 }}
+        gl={{ 
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance"
+        }}
+      >
+        <ambientLight intensity={0.2} />
+        <pointLight position={[10, 10, 10]} intensity={0.5} />
+        <ParticleField />
+      </Canvas>
+    </div>
   );
 };
 

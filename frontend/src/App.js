@@ -25,7 +25,7 @@ const RouteWrapper = ({ children }) => {
   
   return (
     <PageTransition pathname={location.pathname}>
-      {children}
+      <div className="page-reveal">{children}</div>
     </PageTransition>
   );
 };

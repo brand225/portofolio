@@ -191,6 +191,7 @@ body {
   transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
 }
 
+
 .btn-secondary:hover {
   background: var(--blue-primary);
   color: var(--white);
@@ -452,6 +453,68 @@ body {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+/* Aurora blobs pour le preloader */
+.aurora-blob {
+	position: absolute;
+	width: 520px;
+	height: 520px;
+	filter: blur(60px);
+	opacity: 0.35;
+	background: radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.8), transparent 60%),
+		radial-gradient(circle at 70% 70%, rgba(59, 130, 246, 0.8), transparent 60%);
+	border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+	animation: aurora-move 12s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-move {
+	0% {
+		transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+	}
+	100% {
+		transform: translate3d(40px, -20px, 0) rotate(8deg) scale(1.05);
+	}
+}
+
+/* Effets futuristes pour le preloader */
+.scanlines {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		0deg,
+		rgba(255, 255, 255, 0.03) 0px,
+		rgba(255, 255, 255, 0.03) 1px,
+		transparent 2px,
+		transparent 4px
+	);
+	opacity: 0.25;
+}
+
+.grid-glow {
+	position: absolute;
+	inset: -20%;
+	background-image: linear-gradient(rgba(96,165,250,0.05) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(96,165,250,0.05) 1px, transparent 1px);
+	background-size: 40px 40px, 40px 40px;
+	filter: drop-shadow(0 0 20px rgba(59,130,246,0.2));
+	opacity: 0.25;
+	transform: perspective(800px) rotateX(40deg) translateY(10%);
+}
+
+/* Reveal global pour la page d'accueil après le preloader */
+.page-reveal {
+	opacity: 0;
+	transform: translateY(12px);
+	animation: page-reveal-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes page-reveal-in {
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 /* Responsive Design */

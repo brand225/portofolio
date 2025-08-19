@@ -365,37 +365,6 @@ const Home = () => {
                 minPolarAngle={Math.PI / 3}
               />
             </Canvas>
-
-            {/* Enhanced Floating Info Cards */}
-            <div className="absolute top-6 right-6 glass-card p-4 animate-in glow-animation">
-              <div className="flex items-center space-x-3">
-                <Zap className="text-blue-400" size={20} />
-                <div>
-                  <div className="neon-text font-bold text-sm">IA & ML</div>
-                  <div className="text-xs text-white/70">Modèles avancés</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute bottom-6 left-6 glass-card p-4 animate-in float-3d">
-              <div className="flex items-center space-x-3">
-                <Code className="text-white" size={20} />
-                <div>
-                  <div className="white-glow-text font-bold text-sm">Full-Stack</div>
-                  <div className="text-xs text-white/70">React + FastAPI</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute top-1/2 left-0 glass-card p-4 animate-in scale-in-3d">
-              <div className="flex items-center space-x-3">
-                <Cpu className="text-blue-300" size={20} />
-                <div>
-                  <div className="text-blue-300 font-bold text-sm">3D & WebGL</div>
-                  <div className="text-xs text-white/70">Expériences immersives</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
